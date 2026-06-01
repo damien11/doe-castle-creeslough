@@ -1,0 +1,10 @@
+const $=(s,c=document)=>c.querySelector(s);const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const nav=$('.navlinks'),hamb=$('.hamburger'); if(hamb) hamb.onclick=()=>nav.classList.toggle('open');
+const path=location.pathname.split('/').pop()||'index.html'; $$('.navlinks a').forEach(a=>{if(a.getAttribute('href')===path)a.classList.add('active')});
+const bar=$('.progress'); addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12}); $$('.reveal').forEach(el=>io.observe(el));
+const theme=$('#theme'); if(localStorage.theme==='light') document.body.classList.add('light'); if(theme) theme.onclick=()=>{document.body.classList.toggle('light');localStorage.theme=document.body.classList.contains('light')?'light':'dark'};
+$$('[data-filter]').forEach(btn=>btn.onclick=()=>{const f=btn.dataset.filter;$$('[data-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$$('.gallery [data-cat]').forEach(card=>card.style.display=(f==='all'||card.dataset.cat===f)?'block':'none')});
+const lb=$('.lightbox'); $$('.gallery button').forEach(b=>b.onclick=()=>{lb.classList.add('show');$('.lightbox img').src=$('img',b).src;$('.lightbox p').textContent=b.dataset.caption||$('h3',b)?.textContent||''}); $$('.close,.lightbox').forEach(el=>el.onclick=e=>{if(e.target===el)lb.classList.remove('show')});
+$$('.accordion button').forEach(b=>b.onclick=()=>b.nextElementSibling.classList.toggle('open'));
+const facts=['Built in the 1420s','MacSweeney stronghold','On Sheephaven Bay','National Monument']; let i=0; setInterval(()=>{const el=$('#rotatingFact'); if(el){el.textContent=facts[i++%facts.length]}},2200);
